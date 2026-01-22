@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <title>ABO人格密码测试网站</title>
+  <meta name="description" content="精准探索你的专属ABO性别，解锁个性特征与理想配对，开启奇幻人格之旅。" />
+  <meta name="keywords" content="ABO人格测试,ABO性别测试,人格密码" />
+  <meta itemprop="image"
+    content="https://miaoda-screenshot-img.cdn.bcebos.com/v1/preview_screen/app-8d5pbod4x1xd/app-8d5pbod4x1xd_1767797495811_b51d.png" />
+
+  <!-- Open Graph 协议 -->
+  <meta property="og:title" content="ABO人格密码测试网站" />
+  <meta property="og:description" content="精准探索你的专属ABO性别，解锁个性特征与理想配对，开启奇幻人格之旅。" />
+  <meta property="og:image"
+    content="https://miaoda-screenshot-img.cdn.bcebos.com/v1/preview_screen/app-8d5pbod4x1xd/app-8d5pbod4x1xd_1767797495811_b51d.png" />
+  <meta property="og:url" content="app-8d5pbod4x1xd.appmiaoda.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ABO人格密码测试网站" />
+  <meta property="og:locale" content="zh_CN" />
+
+  <!-- Twitter Card 协议 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ABO人格密码测试网站" />
+  <meta name="twitter:description" content="精准探索你的专属ABO性别，解锁个性特征与理想配对，开启奇幻人格之旅。" />
+  <meta name="twitter:image"
+    content="https://miaoda-screenshot-img.cdn.bcebos.com/v1/preview_screen/app-8d5pbod4x1xd/app-8d5pbod4x1xd_1767797495811_b51d.png" />
+  <meta name="twitter:url" content="app-8d5pbod4x1xd.appmiaoda.com/" />
+  <meta name="twitter:site" content="@MiaodaAI" />
+
+  <link rel="icon"
+    href="https://miaoda-screenshot-img.cdn.bcebos.com/v1/preview_screen/app-8d5pbod4x1xd/app-8d5pbod4x1xd_1767797495811_b51d.png" />
+
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml"
+    href="https://op-sourcecode.cdn.bcebos.com/source_code/projects/conv-8d5pbod4x1xc_1767797468089/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script type="module" src="/src/main.jsx"></script>
+  <script>
+    (function () {
+      const redirect = new URLSearchParams(location.search).get('redirect');
+      if (redirect && redirect !== location.pathname) {
+        history.replaceState(null, '', redirect);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" id="fonts-code" href="https://miaoda-font.cdn.bcebos.com/static/font_v1/fonts-code.css">
+</head>
+
+<body>
+  <div id="root"></div>
+  <script id="md-click">
+    window.mdClick = e => {
+      const target = e.target;
+      const { href, target: linkTarget } = target.dataset;
+      const appType = 'web';
+      const isBlank = linkTarget === '_blank';
+
+      if (!href) return;
+
+      e.stopPropagation();
+      e.preventDefault();
+
+      // 外部链接或新窗口打开
+      if (isBlank || href.startsWith('http')) {
+        let finalHref = href;
+        if (appType === 'miniapp' && !href.startsWith('http')) {
+          finalHref = window.location.href.split('#')[0] + '#/' + href;
+        }
+        window.open(finalHref, linkTarget || '_self');
+        return;
+      }
+
+      // 内部路由跳转
+      const finalHref = href.startsWith('/') ? href : '/' + href;
+      if (appType === 'miniapp') {
+        window.location.hash = finalHref;
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      } else {
+        window.history.pushState({}, '', finalHref);
+        window.dispatchEvent(new Event('popstate'));
+      }
+    };
+    document.addEventListener('click', window.mdClick, true);
+  </script>
+  <script id="iframe-onerror-catcher">
+    const observer = new PerformanceObserver((list) => {
+      list.getEntries().forEach((entry) => {
+        if (entry.initiatorType === 'script' && entry.responseStatus >= 400) {
+          window.parent.postMessage({
+            type: "RESOURCE_LOAD_ERROR",
+            name: entry.name,
+            status: entry.responseStatus
+          }, "*");
+          console.warn('[iframe-error] Resource failed:', entry.name, entry.responseStatus);
+        }
+      });
+    });
+    observer.observe({ type: 'resource', buffered: true });
+  </script>
+  <script>
+    (function () {
+      const script = document.createElement('script');
+      script.src = 'https://resource-static.cdn.bcebos.com/runtime-inject/domain-static/online/1.0.36.1/static/miaoda-external.js?tm=' + new Date().getTime();
+      script.async = true;
+      script.onload = function () {
+        window.miaoda.init({
+          appId: 'app-8d5pbod4x1xd',
+          type: 'WEB',
+          share: {
+            title: "ABO人格密码测试网站",
+            desc: "精准探索你的专属ABO性别，解锁个性特征与理想配对，开启奇幻人格之旅。",
+            image: "https://miaoda-screenshot-img.cdn.bcebos.com/v1/preview_screen/app-8d5pbod4x1xd/app-8d5pbod4x1xd_1767797495811_b51d.png"
+          }
+        });
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+
+</body>
+
+</html>
